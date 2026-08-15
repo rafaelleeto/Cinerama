@@ -1,7 +1,11 @@
+import "dotenv/config";
 import express from "express";
+import router from "./routes/movies-routes.js";
 
 const app = express();
 const PORT = 3000;
+
+app.use("/movies", router);
 
 app.get("/", (req, res) => {
   res.send("Hello, World!");
